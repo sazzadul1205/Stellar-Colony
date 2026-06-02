@@ -73,6 +73,13 @@ export default function AuthenticatedLayout({ header, children }) {
                                         >
                                             Log Out
                                         </Dropdown.Link>
+                                        <Dropdown.Link
+                                            href={route('games.index')}
+                                            method="get"
+                                            as="button"
+                                        >
+                                            Game
+                                        </Dropdown.Link>
                                     </Dropdown.Content>
                                 </Dropdown>
                             </div>

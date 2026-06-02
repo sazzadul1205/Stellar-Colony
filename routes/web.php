@@ -1,8 +1,16 @@
 <?php
 
+// Controllers
+use App\Http\Controllers\GameController;
 use App\Http\Controllers\ProfileController;
+
+// Application
 use Illuminate\Foundation\Application;
+
+// Routes
 use Illuminate\Support\Facades\Route;
+
+// Inertia - React
 use Inertia\Inertia;
 
 Route::get('/', function () {
@@ -24,4 +32,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+Route::middleware('auth')->group(function () {
+    Route::get('/Games', [GameController::class, 'index'])->name('games.index');
+});
+
+require __DIR__ . '/auth.php';
